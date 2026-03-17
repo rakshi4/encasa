@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Encasa Decor — Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.contact-page { max-width:1100px; margin:0 auto; padding:3.5rem 2rem; }
+
+/* Top grid */
+.contact-top {
+  display:grid; grid-template-columns:1.1fr 1fr 1fr;
+  gap:3rem; margin-bottom:3rem;
+}
+.c-heading {
+  font-family:'Cinzel',serif; font-size:clamp(2.5rem,6vw,4.5rem);
+  font-weight:900; color:var(--maroon); line-height:1.0; letter-spacing:.04em;
+}
+.c-blurb { font-size:1rem; line-height:1.9; color:var(--text); margin-top:1rem; }
+
+.c-label { font-family:'Cinzel',serif; font-size:.78rem; font-weight:700; color:var(--maroon); letter-spacing:.12em; margin-bottom:.3rem; }
+.c-val { font-size:.98rem; color:var(--maroon); margin-bottom:1.6rem; }
+.c-val a { color:var(--maroon); text-decoration:none; }
+.c-val a:hover { text-decoration:underline; }
+
+.c-social-title { font-family:'Cinzel',serif; font-size:.78rem; font-weight:700; color:var(--maroon); letter-spacing:.12em; margin-bottom:.8rem; }
+.c-socials { display:flex; gap:.8rem; flex-wrap:wrap; }
+.c-socials a { width:40px; height:40px; border-radius:50%; border:1.5px solid var(--maroon); display:flex; align-items:center; justify-content:center; color:var(--maroon); text-decoration:none; transition:all .3s; }
+.c-socials a:hover { background:var(--maroon); color:var(--cream); }
+.c-socials svg { width:17px; height:17px; fill:currentColor; }
+
+/* Form */
+.form-wrap {
+  background:var(--maroon); padding:2.5rem;
+  border-radius:4px; position:relative;
+}
+.form-wrap::before {
+  content:''; position:absolute; top:-1px; left:0; right:0; height:14px;
+  background:radial-gradient(circle at 50% 0,var(--cream) 8px,transparent 8px) center top/16px 16px repeat-x;
+  pointer-events:none;
+}
+.form-wrap::after {
+  content:''; position:absolute; bottom:-1px; left:0; right:0; height:14px;
+  background:radial-gradient(circle at 50% 100%,var(--cream) 8px,transparent 8px) center bottom/16px 16px repeat-x;
+  pointer-events:none;
+}
+.form-title { font-family:'Cinzel',serif; font-size:1rem; font-weight:700; color:var(--cream); letter-spacing:.2em; margin-bottom:1.8rem; text-align:center; opacity:.85; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+.c-input {
+  padding:.8rem 1.1rem; background:rgba(245,237,216,.1);
+  border:1px solid rgba(245,237,216,.22); color:var(--cream);
+  font-family:'Cormorant Garamond',serif; font-size:1rem;
+  outline:none; border-radius:2px; width:100%; transition:border .3s;
+}
+.c-input::placeholder { color:rgba(245,237,216,.38); }
+.c-input:focus { border-color:var(--gold); }
+.c-full { grid-column:1/-1; }
+.c-textarea { resize:none; height:110px; }
+.c-actions { grid-column:1/-1; display:flex; justify-content:flex-end; align-items:center; gap:1rem; margin-top:.4rem; }
+.c-actions-info { font-family:'Cinzel',serif; font-size:.58rem; color:rgba(245,237,216,.4); letter-spacing:.1em; }
+.c-submit {
+  padding:.75rem 2.5rem; background:var(--gold); color:#fff;
+  font-family:'Cinzel',serif; font-size:.68rem; font-weight:700; letter-spacing:.15em;
+  border:none; cursor:pointer;
+  clip-path:polygon(10px 0%,calc(100% - 10px) 0%,100% 50%,calc(100% - 10px) 100%,10px 100%,0% 50%);
+  transition:background .3s,transform .2s;
+}
+.c-submit:hover { background:#a8792a; transform:scale(1.04); }
+
+/* Map placeholder */
+.map-section { margin-top:3.5rem; }
+.map-title { font-family:'Cinzel',serif; font-size:clamp(1rem,2vw,1.3rem); font-weight:700; color:var(--maroon); letter-spacing:.2em; margin-bottom:1.2rem; text-align:center; }
+.map-frame { width:100%; aspect-ratio:16/6; background:var(--maroon); position:relative; }
+.map-frame::before {
+  content:''; position:absolute; inset:-2px; z-index:2; pointer-events:none;
+  background:
+    radial-gradient(circle,var(--cream) 9px,transparent 9px) -9px 0/18px 18px repeat-x,
+    radial-gradient(circle,var(--cream) 9px,transparent 9px) -9px 100%/18px 18px repeat-x,
+    radial-gradient(circle,var(--cream) 9px,transparent 9px) 0 -9px/18px 18px repeat-y,
+    radial-gradient(circle,var(--cream) 9px,transparent 9px) 100% -9px/18px 18px repeat-y;
+}
+.map-inner { position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem; color:rgba(245,237,216,.4); }
+.map-pin { font-size:2.5rem; }
+.map-label { font-family:'Cinzel',serif; font-size:.75rem; letter-spacing:.2em; }
+
+/* FAQ */
+.faq { margin-top:3.5rem; max-width:720px; margin-left:auto; margin-right:auto; }
+.faq-title { font-family:'Cinzel',serif; font-size:clamp(1rem,2vw,1.3rem); font-weight:700; color:var(--maroon); letter-spacing:.2em; text-align:center; margin-bottom:1.5rem; }
+.faq-item { border-bottom:1px solid rgba(123,16,64,.15); }
+.faq-q {
+  width:100%; padding:1.1rem 0; text-align:left; background:none; border:none; cursor:pointer;
+  font-family:'Cinzel',serif; font-size:.82rem; font-weight:700; color:var(--maroon);
+  letter-spacing:.08em; display:flex; justify-content:space-between; align-items:center;
+}
+.faq-q svg { width:16px; height:16px; stroke:var(--maroon); fill:none; stroke-width:2; transition:transform .3s; flex-shrink:0; }
+.faq-item.open .faq-q svg { transform:rotate(180deg); }
+.faq-a { max-height:0; overflow:hidden; transition:max-height .4s ease; }
+.faq-item.open .faq-a { max-height:200px; }
+.faq-a p { padding:.2rem 0 1.2rem; font-size:.98rem; line-height:1.85; color:var(--text); }
+
+/* Success toast */
+.toast {
+  position:fixed; bottom:2rem; right:2rem; z-index:9999;
+  background:var(--maroon); color:var(--cream);
+  font-family:'Cinzel',serif; font-size:.7rem; letter-spacing:.12em;
+  padding:1rem 1.8rem; border-left:4px solid var(--gold);
+  transform:translateX(200%); transition:transform .4s ease;
+  box-shadow:0 4px 20px rgba(0,0,0,.2);
+}
+.toast.show { transform:translateX(0); }
+
+@media(max-width:900px){
+  .contact-top { grid-template-columns:1fr; gap:2rem; }
+  .form-grid { grid-template-columns:1fr; }
+  .c-full { grid-column:1; }
+  .c-actions { grid-column:1; flex-direction:column; align-items:stretch; }
+  .c-submit { text-align:center; }
+}
+@media(max-width:600px){
+  .contact-page { padding:2rem 1rem; }
+  .form-wrap { padding:1.6rem 1.2rem; }
+}
+</style>
+</head>
+<body data-page="contact">
+<main>
+
+  <div class="page-banner">
+    <div class="page-banner-title">CONTACT</div>
+    <div class="page-banner-sub">Let's Build Something Beautiful Together</div>
+  </div>
+
+  <div class="contact-page">
+
+    <!-- Top info -->
+    <div class="contact-top">
+      <div class="reveal">
+        <div class="c-heading">LET'S<br>TALK</div>
+        <p class="c-blurb">We'd love to hear from you — whether you're curious about a custom piece, a wholesale inquiry, or simply want to learn more about our craft and heritage.</p>
+      </div>
+      <div class="reveal">
+        <div class="c-label">EMAIL</div>
+        <div class="c-val"><a href="mailto:Connectwithencasadecor@gmail.com">Connectwithencasadecor@gmail.com</a></div>
+        <div class="c-label">PHONE</div>
+        <div class="c-val"><a href="tel:+919999999999">+91 99999 99999</a></div>
+        <div class="c-label">ADDRESS</div>
+        <div class="c-val">Workshop No. 14, Blue City Artisan Quarter,<br>Jodhpur, Rajasthan — 342001</div>
+      </div>
+      <div class="reveal">
+        <div class="c-social-title">CONNECT ON SOCIAL</div>
+        <div class="c-socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a>
+        </div>
+        <br>
+        <div class="c-label">HOURS</div>
+        <div class="c-val" style="font-size:.9rem">Mon–Sat: 9am – 6pm IST<br>Sunday: By Appointment</div>
+      </div>
+    </div>
+
+    <div class="sep reveal"><div class="sep-line"></div><div class="sep-diamond"></div><div class="sep-line"></div></div>
+
+    <!-- FORM -->
+    <div class="form-wrap reveal">
+      <div class="form-title">SEND US A MESSAGE</div>
+      <div class="form-grid">
+        <input class="c-input" type="text"  placeholder="Your Name" required>
+        <input class="c-input" type="email" placeholder="Your Email" required>
+        <input class="c-input c-full" type="text" placeholder="Subject (e.g. Custom Order, Wholesale, General)">
+        <textarea class="c-input c-full c-textarea" placeholder="Your Message..."></textarea>
+        <div class="c-actions">
+          <span class="c-actions-info">WE REPLY WITHIN 24 HOURS</span>
+          <button class="c-submit" onclick="sendMsg(event)">SEND MESSAGE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="map-section reveal">
+      <div class="map-title">FIND OUR WORKSHOP</div>
+      <div class="map-frame">
+        <div class="map-inner">
+          <div class="map-pin">📍</div>
+          <div class="map-label">JODHPUR, RAJASTHAN, INDIA</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:.85rem;opacity:.35;margin-top:.3rem">Map integration available on live deployment</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq reveal">
+      <div class="faq-title">FREQUENTLY ASKED</div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Do you accept custom orders? <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><p>Yes! Custom orders are our specialty. We can carve figurines to specific dimensions, apply custom paint schemes, or create bespoke pieces for weddings, gifts, and interior design projects. Contact us with your vision.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How long does delivery take? <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><p>Standard pieces ship within 5–7 business days. Custom orders typically take 3–4 weeks. International shipping to most countries takes an additional 7–14 days. All pieces are insured and carefully packed.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Are pieces available for wholesale? <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><p>Absolutely. We work with interior designers, boutique hotels, and curated gift shops worldwide. Please reach out via email with your requirements and we will share our wholesale catalogue and pricing.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What materials do you use? <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><p>We use sustainably sourced sheesham (Indian rosewood) and mango wood, non-toxic water-based paints, and natural lacquers. All materials are eco-conscious and certified safe for home environments.</p></div>
+      </div>
+    </div>
+
+  </div><!-- /contact-page -->
+
+  <div class="reveal">
+    <div class="q-band">
+      <p class="q-text">"Every conversation about craft is itself a small act of preservation — thank you for reaching out to us."</p>
+    </div>
+  </div>
+
+</main>
+
+<div class="toast" id="toast">✓ MESSAGE SENT — WE'LL BE IN TOUCH SOON</div>
+
+<script src="nav.js"></script>
+<script>
+function sendMsg(e){
+  e.preventDefault();
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3800);
+}
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Encasa Decor — Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ── HOME SPECIFIC ── */
+.hero {
+  min-height: calc(100vh - var(--nav-h));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 2.5rem 3.5rem 0;
+  gap: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+.side-gem { position:absolute; top:50%; transform:translateY(-50%); opacity:.6; z-index:2; }
+.side-gem.l { left:10px; } .side-gem.r { right:10px; }
+
+.hero-text { z-index:2; }
+.hero-brand {
+  font-family:'Cinzel',serif;
+  font-size:clamp(2.8rem,7vw,5.8rem);
+  font-weight:900; line-height:.92;
+  background:linear-gradient(135deg,#c9933a 0%,#7B1040 35%,#c05a1a 65%,#7B1040 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  filter:drop-shadow(2px 3px 0 rgba(123,16,64,.22));
+  letter-spacing:.04em;
+}
+.hero-sub {
+  font-family:'Cinzel',serif;
+  font-size:clamp(1.4rem,3vw,2.5rem); font-weight:700;
+  color:#8B3020; letter-spacing:.28em; margin-bottom:1.5rem;
+}
+.hero-p { font-size:clamp(.95rem,1.5vw,1.08rem); line-height:1.85; color:#5a3020; margin-bottom:.6rem; }
+
+/* Carousel */
+.hero-carousel { position:relative; width:100%; height:100%; min-height:360px; overflow:hidden; }
+.c-track { display:flex; height:100%; transition:transform .75s cubic-bezier(.77,0,.18,1); }
+.c-slide { min-width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+.c-slide svg { max-height:74vh; width:auto; max-width:100%; animation:floatAnim 3s ease-in-out infinite alternate; }
+@keyframes floatAnim { from{transform:translateY(0)} to{transform:translateY(-18px)} }
+.c-dots { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); display:flex; gap:8px; }
+.c-dot { width:10px; height:10px; background:var(--maroon); opacity:.3; cursor:pointer; clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%); transition:opacity .3s,transform .3s; }
+.c-dot.on { opacity:1; transform:scale(1.4); }
+
+.hero-florals { grid-column:1/-1; display:flex; justify-content:center; gap:5px; padding:6px 0 10px; }
+
+/* Quick links strip */
+.quick-links {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1px; background:rgba(123,16,64,.12); margin-top:2px;
+}
+.ql-item {
+  background:var(--cream); padding:2rem 1.5rem;
+  text-align:center; text-decoration:none; color:var(--maroon);
+  transition:background .3s,color .3s;
+  display:flex; flex-direction:column; align-items:center; gap:.6rem;
+}
+.ql-item:hover { background:var(--maroon); color:var(--cream); }
+.ql-icon { font-size:2rem; }
+.ql-title { font-family:'Cinzel',serif; font-size:.78rem; font-weight:700; letter-spacing:.15em; }
+.ql-desc { font-size:.9rem; line-height:1.5; opacity:.75; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px) {
+  .hero { grid-template-columns:1fr; padding:2rem 1.5rem 0; text-align:center; }
+  .side-gem { display:none; }
+  .hero-carousel { min-height:260px; order:-1; }
+  .hero-text { order:1; }
+  .quick-links { grid-template-columns:1fr; }
+}
+@media(max-width:600px) {
+  .hero { padding:1.5rem 1rem 0; gap:.5rem; }
+  .hero-carousel { min-height:220px; }
+  .hero-brand { font-size:clamp(2rem,14vw,3.2rem); }
+  .hero-sub { font-size:clamp(1rem,7vw,1.5rem); }
+  .hero-p { font-size:.9rem; }
+}
+</style>
+</head>
+<body data-page="home">
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="side-gem l">
+      <svg width="44" viewBox="0 0 48 22"><polygon points="4,11 14,3 24,11 14,19" fill="#7B1040" opacity=".65"/><polygon points="24,11 34,3 44,11 34,19" fill="#7B1040" opacity=".65"/></svg>
+    </div>
+    <div class="side-gem r">
+      <svg width="44" viewBox="0 0 48 22"><polygon points="4,11 14,3 24,11 14,19" fill="#7B1040" opacity=".65"/><polygon points="24,11 34,3 44,11 34,19" fill="#7B1040" opacity=".65"/></svg>
+    </div>
+
+    <div class="hero-text reveal">
+      <div class="hero-brand">ENCASA</div>
+      <div class="hero-sub">DECOR</div>
+      <p class="hero-p">Experience the luxury of slow-craft, where every grain of wood tells a thousand-year story.</p>
+      <p class="hero-p">From our artisan's hands in Jodhpur to the heart of your home, welcome to ENCASA.</p>
+      <br>
+      <a href="articles.html" class="btn-pill">EXPLORE MORE</a>
+    </div>
+
+    <!-- Carousel -->
+    <div class="hero-carousel" id="hCarousel">
+      <div class="c-track" id="cTrack">
+        <!-- Elephant -->
+        <div class="c-slide"><svg viewBox="0 0 420 460" xmlns="http://www.w3.org/2000/svg"><ellipse cx="210" cy="320" rx="125" ry="88" fill="#b8b0a0" stroke="#8a8070" stroke-width="1.5"/><ellipse cx="265" cy="248" rx="80" ry="72" fill="#c0b8a8" stroke="#8a8070" stroke-width="1.5"/><path d="M272 310 Q298 342 282 388 Q272 412 290 432" stroke="#b0a890" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M272 297 Q312 282 326 262" stroke="#f5edd8" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="284" cy="234" r="6" fill="#3a1a10"/><circle cx="286" cy="232" r="2" fill="white"/><ellipse cx="188" cy="253" rx="48" ry="62" fill="#c0b098" stroke="#8a8070" stroke-width="1.2"/><path d="M132 312 Q210 282 292 312 Q300 358 290 384 Q210 410 132 384 Z" fill="#7B1040" opacity=".87"/><circle cx="175" cy="344" r="11" fill="#c9933a" opacity=".72"/><circle cx="210" cy="336" r="9" fill="none" stroke="#c9933a" stroke-width="2"/><circle cx="245" cy="344" r="11" fill="#c9933a" opacity=".72"/><path d="M136 360 Q210 338 286 360" stroke="#f5edd8" stroke-width="1.5" fill="none" opacity=".55"/><rect x="138" y="385" width="35" height="60" rx="9" fill="#a8a090"/><rect x="182" y="385" width="35" height="60" rx="9" fill="#a8a090"/><rect x="226" y="385" width="35" height="60" rx="9" fill="#a8a090"/><rect x="268" y="385" width="35" height="60" rx="9" fill="#a8a090"/><line x1="212" y1="155" x2="220" y2="270" stroke="#8a6030" stroke-width="3.5"/><line x1="215" y1="155" x2="200" y2="200" stroke="#c9933a" stroke-width="2"/><line x1="215" y1="155" x2="218" y2="205" stroke="#c9933a" stroke-width="2"/><line x1="215" y1="155" x2="232" y2="200" stroke="#c9933a" stroke-width="2"/><circle cx="215" cy="153" r="5" fill="#c9933a"/></svg></div>
+        <!-- Cats -->
+        <div class="c-slide"><svg viewBox="0 0 440 420" xmlns="http://www.w3.org/2000/svg"><ellipse cx="195" cy="305" rx="92" ry="64" fill="#d4b890" stroke="#b09870" stroke-width="1.5"/><ellipse cx="168" cy="244" rx="58" ry="55" fill="#c8aa80" stroke="#b09870" stroke-width="1.5"/><polygon points="138,215 124,178 162,206" fill="#c8aa80" stroke="#b09870" stroke-width="1.2"/><polygon points="198,206 188,172 216,200" fill="#c8aa80" stroke="#b09870" stroke-width="1.2"/><circle cx="154" cy="241" r="13" fill="#7B1040" stroke="#c9933a" stroke-width="1.8"/><circle cx="183" cy="241" r="13" fill="#7B1040" stroke="#c9933a" stroke-width="1.8"/><circle cx="154" cy="241" r="6" fill="#1a0a05"/><circle cx="183" cy="241" r="6" fill="#1a0a05"/><circle cx="157" cy="238" r="2.5" fill="white"/><circle cx="186" cy="238" r="2.5" fill="white"/><polygon points="169,257 175,257 172,263" fill="#c9933a"/><path d="M288 308 Q348 268 338 228 Q328 200 310 218" stroke="#d4b890" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="170" cy="218" r="20" fill="#7B1040" opacity=".8"/><circle cx="170" cy="218" r="13" fill="none" stroke="#c9933a" stroke-width="2"/><circle cx="170" cy="218" r="6" fill="#c9933a" opacity=".55"/><ellipse cx="348" cy="336" rx="50" ry="36" fill="#d4b890" stroke="#b09870" stroke-width="1.2"/><ellipse cx="338" cy="302" rx="34" ry="32" fill="#c8aa80" stroke="#b09870" stroke-width="1.2"/><circle cx="326" cy="298" r="8" fill="#7B1040" stroke="#c9933a" stroke-width="1.5"/><circle cx="348" cy="298" r="8" fill="#7B1040" stroke="#c9933a" stroke-width="1.5"/><circle cx="326" cy="298" r="4" fill="#1a0a05"/><circle cx="348" cy="298" r="4" fill="#1a0a05"/><circle cx="328" cy="295" r="2" fill="white"/><circle cx="350" cy="295" r="2" fill="white"/><circle cx="337" cy="280" r="12" fill="#7B1040" opacity=".75"/><circle cx="337" cy="280" r="7" fill="none" stroke="#c9933a" stroke-width="1.5"/><rect x="138" y="348" width="25" height="46" rx="7" fill="#c0a880"/><rect x="178" y="348" width="25" height="46" rx="7" fill="#c0a880"/><rect x="320" y="350" width="20" height="38" rx="6" fill="#c0a880"/><rect x="352" y="350" width="20" height="38" rx="6" fill="#c0a880"/></svg></div>
+        <!-- Camels -->
+        <div class="c-slide"><svg viewBox="0 0 460 440" xmlns="http://www.w3.org/2000/svg"><ellipse cx="210" cy="312" rx="110" ry="72" fill="#b8762a" stroke="#8a5510" stroke-width="1.5"/><ellipse cx="228" cy="218" rx="50" ry="58" fill="#c07830" stroke="#8a5510" stroke-width="1.5"/><ellipse cx="158" cy="256" rx="36" ry="45" fill="#b8762a" stroke="#8a5510" stroke-width="1.2"/><path d="M182 260 Q168 228 178 192 Q182 173 192 163" stroke="#b8762a" stroke-width="32" fill="none" stroke-linecap="round"/><ellipse cx="195" cy="153" rx="38" ry="28" fill="#c07830" stroke="#8a5510" stroke-width="1.5"/><circle cx="206" cy="144" r="6" fill="#3a1a10"/><circle cx="208" cy="142" r="2" fill="white"/><path d="M182 163 Q193 170 206 163" stroke="#8a5510" stroke-width="1.5" fill="none"/><path d="M104 286 Q210 256 316 286 Q320 340 310 366 Q210 392 108 366 Z" fill="#7B1040" opacity=".88"/><circle cx="150" cy="320" r="13" fill="#c9933a" opacity=".75"/><circle cx="210" cy="310" r="14" fill="none" stroke="#c9933a" stroke-width="2.5"/><circle cx="210" cy="310" r="7" fill="#c9933a" opacity=".5"/><circle cx="268" cy="320" r="13" fill="#c9933a" opacity=".75"/><path d="M108 345 Q210 322 312 345" stroke="#f5edd8" stroke-width="1.5" fill="none" opacity=".5"/><rect x="118" y="367" width="28" height="58" rx="9" fill="#a86020"/><rect x="160" y="367" width="28" height="58" rx="9" fill="#a86020"/><rect x="216" y="367" width="28" height="58" rx="9" fill="#a86020"/><rect x="258" y="367" width="28" height="58" rx="9" fill="#a86020"/><ellipse cx="376" cy="336" rx="66" ry="44" fill="#c07830" stroke="#8a5510" stroke-width="1.2"/><ellipse cx="388" cy="270" rx="30" ry="40" fill="#c8802a" stroke="#8a5510" stroke-width="1.2"/><path d="M356 290 Q346 266 350 242 Q353 228 360 220" stroke="#c07830" stroke-width="18" fill="none" stroke-linecap="round"/><ellipse cx="362" cy="212" rx="24" ry="17" fill="#c8802a" stroke="#8a5510" stroke-width="1.2"/><path d="M314 314 Q376 294 432 314 Q435 350 428 368 Q376 382 316 368 Z" fill="#7B1040" opacity=".8"/><circle cx="374" cy="340" r="9" fill="#c9933a" opacity=".7"/><rect x="320" y="368" width="19" height="44" rx="6" fill="#a86020"/><rect x="350" y="368" width="19" height="44" rx="6" fill="#a86020"/><rect x="388" y="368" width="19" height="44" rx="6" fill="#a86020"/><rect x="418" y="368" width="19" height="44" rx="6" fill="#a86020"/></svg></div>
+      </div>
+      <div class="c-dots" id="cDots">
+        <div class="c-dot on" onclick="goSlide(0)"></div>
+        <div class="c-dot"   onclick="goSlide(1)"></div>
+        <div class="c-dot"   onclick="goSlide(2)"></div>
+      </div>
+    </div>
+
+    <div class="hero-florals">
+      <div class="floral"></div><div class="floral"></div><div class="floral"></div>
+      <div class="floral"></div><div class="floral"></div><div class="floral"></div>
+    </div>
+  </section>
+
+  <!-- QUICK LINKS -->
+  <div class="quick-links reveal">
+    <a href="about.html" class="ql-item">
+      <div class="ql-icon">🏺</div>
+      <div class="ql-title">OUR STORY</div>
+      <div class="ql-desc">Born in Jodhpur's Blue City — discover the craft behind ENCASA.</div>
+    </a>
+    <a href="articles.html" class="ql-item">
+      <div class="ql-icon">🛒</div>
+      <div class="ql-title">SHOP ARTICLES</div>
+      <div class="ql-desc">Handcrafted elephants, camels, diyas & more — curated for your home.</div>
+    </a>
+    <a href="blog.html" class="ql-item">
+      <div class="ql-icon">✍️</div>
+      <div class="ql-title">OUR BLOG</div>
+      <div class="ql-desc">A day at our studio — stories of slow-craft and artisan life.</div>
+    </a>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="reveal" style="margin-top:2px">
+    <div class="q-band">
+      <p class="q-text">"Every grain of wood whispers a thousand-year story — we simply carve it into your home."</p>
+    </div>
+  </div>
+
+</main>
+
+<script src="nav.js"></script>
+<script>
+/* Carousel */
+let cur=0, tmr;
+const track=document.getElementById('cTrack');
+const dots=document.querySelectorAll('.c-dot');
+function goSlide(n){ cur=((n%3)+3)%3; track.style.transform=`translateX(-${cur*100}%)`; dots.forEach((d,i)=>d.classList.toggle('on',i===cur)); clearInterval(tmr); tmr=setInterval(()=>goSlide(cur+1),3800); }
+tmr=setInterval(()=>goSlide(cur+1),3800);
+/* Swipe */
+let tx=0;
+const car=document.getElementById('hCarousel');
+car.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+car.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>40)goSlide(dx<0?cur+1:cur-1);},{passive:true});
+</script>
+</body>
+</html>

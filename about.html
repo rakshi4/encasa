@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Encasa Decor — About</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.about-wrap { max-width:1000px; margin:0 auto; padding:3.5rem 2rem; }
+
+/* Video frame */
+.video-frame { margin-bottom:3rem; }
+.video-inner {
+  width:100%; aspect-ratio:16/7;
+  background:var(--maroon);
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:.6rem;
+  position:relative; z-index:1; cursor:pointer;
+  transition:opacity .3s;
+}
+.video-inner:hover { opacity:.9; }
+.play-btn {
+  width:64px; height:64px; border-radius:50%;
+  background:rgba(245,237,216,.15); border:2px solid rgba(245,237,216,.4);
+  display:flex; align-items:center; justify-content:center;
+}
+.play-btn svg { width:28px; height:28px; fill:rgba(245,237,216,.7); margin-left:4px; }
+.video-label { font-family:'Cinzel',serif; font-size:.72rem; letter-spacing:.22em; color:rgba(245,237,216,.5); }
+
+/* Story section */
+.story-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:3.5rem; align-items:start; margin:3rem 0;
+}
+.story-text { line-height:1.95; font-size:1.05rem; color:var(--maroon); }
+.story-text h2 {
+  font-family:'Cinzel',serif; font-size:clamp(1.4rem,2.5vw,2rem);
+  font-weight:700; color:var(--maroon); letter-spacing:.1em;
+  margin-bottom:1.2rem;
+}
+.story-text p+p { margin-top:1rem; }
+
+/* Values */
+.values { margin:3rem 0; }
+.values-title {
+  font-family:'Cinzel',serif; font-size:clamp(1.2rem,2.5vw,1.7rem);
+  font-weight:700; color:var(--maroon); letter-spacing:.18em;
+  text-align:center; margin-bottom:2rem;
+}
+.values-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+.value-card {
+  padding:2rem 1.5rem; text-align:center;
+  border:1px solid rgba(123,16,64,.2); border-radius:4px;
+  transition:background .3s, color .3s;
+}
+.value-card:hover { background:var(--maroon); }
+.value-card:hover .val-title,
+.value-card:hover .val-desc { color:var(--cream); }
+.val-icon { font-size:2.2rem; margin-bottom:.8rem; }
+.val-title { font-family:'Cinzel',serif; font-size:.8rem; font-weight:700; color:var(--maroon); letter-spacing:.15em; margin-bottom:.5rem; }
+.val-desc { font-size:.95rem; line-height:1.65; color:var(--text); }
+
+/* Stamp image placeholder */
+.about-stamp-wrap { position:relative; }
+.about-stamp-wrap::before { content:''; position:absolute; inset:12px; background:rgba(123,16,64,.15); transform:translate(12px,12px); border-radius:4px; }
+.about-stamp { width:100%; aspect-ratio:4/5; background:var(--maroon); position:relative; }
+.about-stamp::before {
+  content:''; position:absolute; inset:-2px; z-index:2; pointer-events:none;
+  background:
+    radial-gradient(circle,var(--cream) 9px,transparent 9px) -9px 0/18px 18px repeat-x,
+    radial-gradient(circle,var(--cream) 9px,transparent 9px) -9px 100%/18px 18px repeat-x,
+    radial-gradient(circle,var(--cream) 9px,transparent 9px) 0 -9px/18px 18px repeat-y,
+    radial-gradient(circle,var(--cream) 9px,transparent 9px) 100% -9px/18px 18px repeat-y;
+}
+.about-stamp .inner { position:absolute; inset:0; z-index:1; display:flex; align-items:center; justify-content:center; }
+
+/* Team */
+.team { margin:3rem 0; }
+.team-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem; margin-top:1.5rem; }
+.team-card { text-align:center; }
+.team-thumb {
+  width:100%; aspect-ratio:1/1; background:var(--maroon);
+  margin-bottom:.7rem; position:relative;
+}
+.team-thumb::before {
+  content:''; position:absolute; inset:-1px; z-index:2; pointer-events:none;
+  background:
+    radial-gradient(circle,var(--cream) 5px,transparent 5px) -5px 0/10px 10px repeat-x,
+    radial-gradient(circle,var(--cream) 5px,transparent 5px) -5px 100%/10px 10px repeat-x,
+    radial-gradient(circle,var(--cream) 5px,transparent 5px) 0 -5px/10px 10px repeat-y,
+    radial-gradient(circle,var(--cream) 5px,transparent 5px) 100% -5px/10px 10px repeat-y;
+}
+.team-thumb .inner { position:absolute; inset:0; z-index:1; display:flex; align-items:center; justify-content:center; }
+.team-name { font-family:'Cinzel',serif; font-size:.72rem; font-weight:700; color:var(--maroon); letter-spacing:.08em; }
+.team-role { font-size:.85rem; color:var(--text); opacity:.7; margin-top:.2rem; }
+
+@media(max-width:900px){
+  .story-grid { grid-template-columns:1fr; gap:2rem; }
+  .values-grid { grid-template-columns:1fr 1fr; }
+  .team-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:600px){
+  .about-wrap { padding:2rem 1rem; }
+  .values-grid { grid-template-columns:1fr; }
+  .team-grid { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+<body data-page="about">
+<main>
+
+  <!-- BANNER -->
+  <div class="page-banner">
+    <div class="page-banner-title">ABOUT US</div>
+    <div class="page-banner-sub">Born in Jodhpur · Crafted for the World</div>
+  </div>
+
+  <div class="about-wrap">
+
+    <!-- Video -->
+    <div class="video-frame stamp-box reveal">
+      <div class="video-inner">
+        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg></div>
+        <span class="video-label">WATCH OUR STORY</span>
+      </div>
+    </div>
+
+    <div class="sep reveal"><div class="sep-line"></div><div class="sep-diamond"></div><div class="sep-line"></div></div>
+
+    <!-- Story Grid -->
+    <div class="story-grid">
+      <div class="story-text reveal">
+        <h2>THE ENCASA STORY</h2>
+        <p>Born in the heart of Jodhpur's "Blue City," ENCASA (meaning <em>At Home</em>) is a tribute to the timeless artistry of Rajasthan, reimagined for the modern sanctuary.</p>
+        <p>We bridge the gap between ancient heritage and contemporary living, curating hand-carved decor that carries the soul of the artisan and the auspicious grace of Ganesha.</p>
+        <p>In a world of mass production, we celebrate the "slow-craft" movement — where every metallic luster and wooden grain tells a story of cultural stewardship and spiritual elegance.</p>
+        <p>From our sun-drenched workshops to your global doorstep, ENCASA transforms your house into a haven of history, harmony, and handcrafted luxury.</p>
+        <br>
+        <a href="articles.html" class="btn-ghost">EXPLORE OUR ARTICLES</a>
+      </div>
+      <div class="about-stamp-wrap reveal">
+        <div class="about-stamp">
+          <div class="inner">
+            <svg viewBox="0 0 220 280" width="180">
+              <!-- Workshop scene -->
+              <rect x="20" y="200" width="180" height="12" rx="3" fill="rgba(201,147,58,.25)"/>
+              <rect x="30" y="212" width="12" height="50" rx="2" fill="rgba(201,147,58,.2)"/>
+              <rect x="178" y="212" width="12" height="50" rx="2" fill="rgba(201,147,58,.2)"/>
+              <!-- Elephant on table -->
+              <ellipse cx="130" cy="192" rx="40" ry="28" fill="rgba(184,176,160,.7)"/>
+              <ellipse cx="145" cy="172" rx="26" ry="24" fill="rgba(192,184,168,.7)"/>
+              <path d="M152 190 Q164 204 157 220" stroke="rgba(176,168,144,.7)" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <path d="M96 188 Q130 174 164 188 Q166 208 160 218 Q130 226 98 218 Z" fill="rgba(123,16,64,.6)"/>
+              <!-- Artisan hands -->
+              <ellipse cx="70" cy="198" rx="15" ry="7" fill="rgba(201,147,58,.4)" transform="rotate(-12 70 198)"/>
+              <!-- Decorative circles -->
+              <circle cx="60" cy="80" r="30" fill="none" stroke="rgba(201,147,58,.2)" stroke-width="1.5"/>
+              <circle cx="160" cy="60" r="22" fill="none" stroke="rgba(245,237,216,.15)" stroke-width="1.5"/>
+              <circle cx="110" cy="40" r="16" fill="rgba(201,147,58,.12)"/>
+              <!-- Tools -->
+              <rect x="38" y="145" width="4" height="40" rx="2" fill="rgba(201,147,58,.3)" transform="rotate(15 38 145)"/>
+              <rect x="55" y="140" width="4" height="35" rx="2" fill="rgba(245,237,216,.2)" transform="rotate(-10 55 140)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="florals" style="justify-content:flex-start;margin-top:.5rem">
+          <div class="floral"></div><div class="floral"></div><div class="floral"></div><div class="floral"></div><div class="floral"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sep reveal"><div class="sep-line"></div><div class="sep-diamond"></div><div class="sep-line"></div></div>
+
+    <!-- Values -->
+    <div class="values">
+      <div class="values-title reveal">OUR VALUES</div>
+      <div class="values-grid">
+        <div class="value-card reveal">
+          <div class="val-icon">🪵</div>
+          <div class="val-title">SLOW CRAFT</div>
+          <div class="val-desc">Every piece is made by hand, never rushed. Quality over speed — always.</div>
+        </div>
+        <div class="value-card reveal" style="transition-delay:.1s">
+          <div class="val-icon">🌿</div>
+          <div class="val-title">SUSTAINABILITY</div>
+          <div class="val-desc">Sourced from responsibly managed forests. Nature is our most precious partner.</div>
+        </div>
+        <div class="value-card reveal" style="transition-delay:.2s">
+          <div class="val-icon">🙏</div>
+          <div class="val-title">HERITAGE</div>
+          <div class="val-desc">Preserving centuries-old techniques passed down through generations of Rajasthani artisans.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sep reveal"><div class="sep-line"></div><div class="sep-diamond"></div><div class="sep-line"></div></div>
+
+    <!-- Team -->
+    <div class="team">
+      <div class="values-title reveal">MEET THE ARTISANS</div>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-thumb">
+            <div class="inner">
+              <svg viewBox="0 0 80 80" width="48"><circle cx="40" cy="30" r="18" fill="rgba(201,147,58,.45)"/><ellipse cx="40" cy="62" rx="22" ry="14" fill="rgba(201,147,58,.35)"/></svg>
+            </div>
+          </div>
+          <div class="team-name">Ramesh Ji</div>
+          <div class="team-role">Master Carver</div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:.1s">
+          <div class="team-thumb">
+            <div class="inner">
+              <svg viewBox="0 0 80 80" width="48"><circle cx="40" cy="30" r="18" fill="rgba(123,16,64,.5)"/><ellipse cx="40" cy="62" rx="22" ry="14" fill="rgba(123,16,64,.4)"/></svg>
+            </div>
+          </div>
+          <div class="team-name">Sunita Devi</div>
+          <div class="team-role">Paint Artist</div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:.2s">
+          <div class="team-thumb">
+            <div class="inner">
+              <svg viewBox="0 0 80 80" width="48"><circle cx="40" cy="30" r="18" fill="rgba(201,147,58,.45)"/><ellipse cx="40" cy="62" rx="22" ry="14" fill="rgba(201,147,58,.35)"/></svg>
+            </div>
+          </div>
+          <div class="team-name">Yuvraj singh</div>
+          <div class="team-role">Metal Engraver</div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:.3s">
+          <div class="team-thumb">
+            <div class="inner">
+              <svg viewBox="0 0 80 80" width="48"><circle cx="40" cy="30" r="18" fill="rgba(123,16,64,.5)"/><ellipse cx="40" cy="62" rx="22" ry="14" fill="rgba(123,16,64,.4)"/></svg>
+            </div>
+          </div>
+          <div class="team-name">Ravindra Singh</div>
+          <div class="team-role">Design Lead</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /about-wrap -->
+
+  <!-- QUOTE -->
+  <div class="reveal">
+    <div class="q-band">
+      <p class="q-text">"From our sun-drenched workshops to your global doorstep, ENCASA transforms your house into a haven of history, harmony, and handcrafted luxury."</p>
+    </div>
+  </div>
+
+</main>
+<script src="nav.js"></script>
+</body>
+</html>
